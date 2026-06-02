@@ -165,30 +165,30 @@
     const LINE_HEIGHT_PX = 14 * 1.6; // font-size * line-height
 
     // pretext를 이용해 입력 내용에 따라 요소들의 높이를 정교하게 맞추는 함수
-    function adjustHeights() {
-        const inputWidth = input.clientWidth - 30; // 내부 패딩(15px * 2) 제외 너비
-        const outputWidth = output.clientWidth - 30;
+    // function adjustHeights() {
+    //     const inputWidth = input.clientWidth - 30; // 내부 패딩(15px * 2) 제외 너비
+    //     const outputWidth = output.clientWidth - 30;
 
-        if (input.value) {
-            // pretext 사용 사례 1: pre-wrap 처리가 포함된 텍스트 높이 계산
-            const preparedIn = prepare(input.value, INPUT_FONT, { whiteSpace: 'pre-wrap' });
-            const layoutIn = layout(preparedIn, inputWidth, LINE_HEIGHT_PX);
-            // 텍스트 전체 길이에 맞는 높이 계산 (최소 350px 유지)
-            const targetInHeight = Math.max(350, layoutIn.height + 30);
-            input.style.height = targetInHeight + 'px';
-        } else {
-            input.style.height = '350px';
-        }
+    //     if (input.value) {
+    //         // pretext 사용 사례 1: pre-wrap 처리가 포함된 텍스트 높이 계산
+    //         const preparedIn = prepare(input.value, INPUT_FONT, { whiteSpace: 'pre-wrap' });
+    //         const layoutIn = layout(preparedIn, inputWidth, LINE_HEIGHT_PX);
+    //         // 텍스트 전체 길이에 맞는 높이 계산 (최소 350px 유지)
+    //         const targetInHeight = Math.max(350, layoutIn.height + 30);
+    //         input.style.height = targetInHeight + 'px';
+    //     } else {
+    //         input.style.height = '350px';
+    //     }
 
-        if (output.innerText && output.innerText !== '대기 중...') {
-            const preparedOut = prepare(output.innerText, OUTPUT_FONT, { whiteSpace: 'pre-wrap' });
-            const layoutOut = layout(preparedOut, outputWidth, LINE_HEIGHT_PX);
-            const targetOutHeight = Math.max(350, layoutOut.height + 30);
-            output.style.height = targetOutHeight + 'px';
-        } else {
-            output.style.height = '350px';
-        }
-    }
+    //     if (output.innerText && output.innerText !== '대기 중...') {
+    //         const preparedOut = prepare(output.innerText, OUTPUT_FONT, { whiteSpace: 'pre-wrap' });
+    //         const layoutOut = layout(preparedOut, outputWidth, LINE_HEIGHT_PX);
+    //         const targetOutHeight = Math.max(350, layoutOut.height + 30);
+    //         output.style.height = targetOutHeight + 'px';
+    //     } else {
+    //         output.style.height = '350px';
+    //     }
+    // }
 
     // 실시간 검출 감지
     input.addEventListener('input', () => {
