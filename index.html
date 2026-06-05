@@ -237,6 +237,8 @@
         document.querySelectorAll('.count-val').forEach(el => el.innerText = '0');
         if (toastTimeout) clearTimeout(toastTimeout);
         adjustHeights();
+
+        input.focus();
     }
 
     function copy() {
